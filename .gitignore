@@ -1,4 +1,4 @@
 node_modules/
 dist/
-*.js
-!src/
+# Keep the VS Code extension entry point
+!vscode-extension/out/extension.js

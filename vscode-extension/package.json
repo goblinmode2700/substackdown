@@ -1,12 +1,16 @@
 {
   "name": "substackdown",
   "displayName": "SubstackDown",
-  "description": "Syntax highlighting for .sub files (SubstackDown DSL)",
-  "version": "0.1.0",
+  "description": "Syntax highlighting and live preview for .sub files (SubstackDown DSL)",
+  "version": "0.2.0",
   "publisher": "substackdown",
   "engines": {
     "vscode": "^1.85.0"
   },
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:substackdown"
+  ],
   "categories": ["Programming Languages"],
   "contributes": {
     "languages": [
@@ -14,7 +18,11 @@
         "id": "substackdown",
         "aliases": ["SubstackDown", "substackdown"],
         "extensions": [".sub"],
-        "configuration": "./language-configuration.json"
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icon.png",
+          "dark": "./icon.png"
+        }
       }
     ],
     "grammars": [
@@ -22,6 +30,45 @@
         "language": "substackdown",
         "scopeName": "text.substackdown",
         "path": "./syntaxes/substackdown.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "substackdown.preview",
+        "title": "SubstackDown: Open Preview",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "substackdown.previewSide",
+        "title": "SubstackDown: Open Preview to the Side",
+        "icon": "$(open-preview)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "when": "resourceLangId == substackdown",
+          "command": "substackdown.previewSide",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "substackdown.preview",
+          "when": "resourceLangId == substackdown"
+        },
+        {
+          "command": "substackdown.previewSide",
+          "when": "resourceLangId == substackdown"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "substackdown.previewSide",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "resourceLangId == substackdown"
       }
     ]
   }

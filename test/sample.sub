@@ -1,0 +1,61 @@
+---
+title: Test Post
+subtitle: A test of the SubstackDown DSL
+audience: everyone
+---
+
+# Welcome to SubstackDown
+
+This is a paragraph with **bold**, *italic*, `code`, ~~strikethrough~~, and [a link](https://example.com).
+
+## Second Section
+
+Here is a blockquote:
+
+> This is a blockquote
+> with multiple lines
+
+And a list:
+
+- First item
+- Second item
+- Third item
+
+1. Ordered one
+2. Ordered two
+3. Ordered three
+
+---
+
+```python
+def hello():
+    print("world")
+```
+
+@pullquote
+This is a pull quote that stands out from the rest.
+@end
+
+@callout
+This is a callout box with some *important* information.
+@end
+
+@paywall
+
+@subscribe
+Subscribe to get full access to the newsletter
+@end
+
+@button(url=https://example.com, text=Click Me)
+
+@youtube(videoId=dQw4w9WgXcQ)
+
+@tweet(url=https://twitter.com/user/status/123456)
+
+@image(src=https://example.com/photo.jpg, alt=A photo, width=800)
+A caption for the image
+@end
+
+@footnote(1)
+This is the content of footnote 1.
+@end

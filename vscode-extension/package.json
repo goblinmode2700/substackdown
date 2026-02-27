@@ -1,0 +1,28 @@
+{
+  "name": "substackdown",
+  "displayName": "SubstackDown",
+  "description": "Syntax highlighting for .sub files (SubstackDown DSL)",
+  "version": "0.1.0",
+  "publisher": "substackdown",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Programming Languages"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "substackdown",
+        "aliases": ["SubstackDown", "substackdown"],
+        "extensions": [".sub"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "substackdown",
+        "scopeName": "text.substackdown",
+        "path": "./syntaxes/substackdown.tmLanguage.json"
+      }
+    ]
+  }
+}

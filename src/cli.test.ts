@@ -260,6 +260,42 @@ describe('CLI: unknown command', () => {
   });
 });
 
+// --- --help per command ---
+
+describe('CLI: per-command --help', () => {
+  it('compile --help does not error with no-input-file', async () => {
+    // --help should show help, not the "no input file" error
+    const { stderr } = await runCli(['compile', '--help']);
+    assert.ok(!stderr.includes('no input file'));
+  });
+
+  it('push --help does not error with no-input-file', async () => {
+    const { stderr } = await runCli(['push', '--help']);
+    assert.ok(!stderr.includes('no input file'));
+  });
+
+  it('list --help does not trigger API call', async () => {
+    // Should exit quickly without needing auth
+    const { stderr } = await runCli(['list', '--help']);
+    assert.ok(!stderr.includes('No auth'));
+  });
+});
+
+// --- --json flag ---
+
+describe('CLI: --json flag', () => {
+  beforeEach(setup);
+  afterEach(teardown);
+
+  it('status --json outputs JSON for empty manifest', async () => {
+    await runCli(['init'], { cwd: tmpDir });
+    const { stdout } = await runCli(['status', '--json'], { cwd: tmpDir });
+    const data = JSON.parse(stdout);
+    assert.ok(Array.isArray(data));
+    assert.equal(data.length, 0);
+  });
+});
+
 // --- cloud commands error without auth ---
 
 describe('CLI: cloud commands without auth', () => {

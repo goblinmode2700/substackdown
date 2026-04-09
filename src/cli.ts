@@ -106,7 +106,18 @@ const getFlagValue = (flag: string) => {
 };
 
 const verbose = hasFlag('--verbose');
+const jsonOutput = hasFlag('--json');
 const fetchOpts = { verbose };
+
+function showCommandHelp(cmd: string, desc: string, usage: string, examples: string[]): never {
+  console.error(`substackdown ${cmd} — ${desc}\n`);
+  console.error(`Usage: ${usage}\n`);
+  if (examples.length > 0) {
+    console.error('Examples:');
+    for (const ex of examples) console.error(`  ${ex}`);
+  }
+  process.exit(0);
+}
 
 function output(text: string) {
   if (outputFile) {
@@ -255,6 +266,7 @@ async function main() {
     // ========== LOCAL COMMANDS ==========
 
     case 'compile': {
+      if (subcommand === '--help') showCommandHelp('compile', 'Convert .sub to ProseMirror JSON', 'substackdown compile <file.sub> [-o output.json]', ['substackdown compile post.sub', 'substackdown compile post.sub -o body.json']);
       if (!subcommand) { console.error('Error: no input file'); usage(); }
       const input = readFileSync(subcommand, 'utf-8');
       const doc = parse(input);
@@ -264,6 +276,7 @@ async function main() {
     }
 
     case 'decompile': {
+      if (subcommand === '--help') showCommandHelp('decompile', 'Convert ProseMirror JSON to .sub', 'substackdown decompile <file.json> [-o output.sub]', ['substackdown decompile body.json', 'substackdown decompile body.json -o post.sub']);
       if (!subcommand) { console.error('Error: no input file'); usage(); }
       const input = readFileSync(subcommand, 'utf-8');
       const json = JSON.parse(input);
@@ -316,6 +329,7 @@ async function main() {
     }
 
     case 'preview': {
+      if (subcommand === '--help') showCommandHelp('preview', 'Render Substack-styled HTML preview', 'substackdown preview <file.sub> [-o output.html]', ['substackdown preview post.sub', 'substackdown preview post.sub -o preview.html']);
       if (!subcommand) { console.error('Error: no input file'); usage(); }
       const input = readFileSync(subcommand, 'utf-8');
       const doc = parse(input);
@@ -412,6 +426,7 @@ async function main() {
     // ========== CLOUD SYNC ==========
 
     case 'pull': {
+      if (subcommand === '--help') showCommandHelp('pull', 'Pull a draft from Substack', 'substackdown pull <post-id> [-o output.sub]', ['substackdown pull 189339371', 'substackdown pull 189339371 -o posts/my-post.sub']);
       if (!subcommand) {
         console.error('Usage: substackdown pull <post-id> [-o output.sub]');
         console.error('\nFind your post ID in the Substack URL:');
@@ -443,6 +458,7 @@ async function main() {
     }
 
     case 'push': {
+      if (subcommand === '--help') showCommandHelp('push', 'Push .sub file to Substack as a draft', 'substackdown push <file.sub> [--verbose]', ['substackdown push my-post.sub', 'substackdown push my-post.sub --verbose']);
       if (!subcommand) { console.error('Error: no input file'); usage(); }
       const input = readFileSync(subcommand, 'utf-8');
 
@@ -482,7 +498,18 @@ async function main() {
     }
 
     case 'list': {
+      if (subcommand === '--help') {
+        showCommandHelp('list', 'List recent drafts', 'substackdown list [--json]', [
+          'substackdown list',
+          'substackdown list --json',
+          'substackdown list --json | jq ".[].id"',
+        ]);
+      }
       const drafts = await listDrafts(undefined, fetchOpts);
+      if (jsonOutput) {
+        process.stdout.write(JSON.stringify(drafts, null, 2) + '\n');
+        break;
+      }
       if (drafts.length === 0) {
         console.error('No drafts found.');
         break;
@@ -641,6 +668,13 @@ async function main() {
     }
 
     case 'status': {
+      if (subcommand === '--help') {
+        showCommandHelp('status', 'Show article deployment status', 'substackdown status [file.sub] [--json]', [
+          'substackdown status',
+          'substackdown status my-post.sub',
+          'substackdown status --json',
+        ]);
+      }
       const manifest = loadManifest();
       if (!manifest) {
         console.error('No manifest found. Run "substackdown init" first.');
@@ -654,6 +688,10 @@ async function main() {
           console.error(`Article "${subcommand}" not tracked. Push it first.`);
           process.exit(1);
         }
+        if (jsonOutput) {
+          process.stdout.write(JSON.stringify({ file: subcommand, ...article }, null, 2) + '\n');
+          break;
+        }
         console.log(`File:        ${subcommand}`);
         console.log(`Post ID:     ${article.postId}`);
         console.log(`Status:      ${article.status}`);
@@ -666,6 +704,10 @@ async function main() {
       } else {
         // Table of all articles
         const table = getStatusTable();
+        if (jsonOutput) {
+          process.stdout.write(JSON.stringify(table, null, 2) + '\n');
+          break;
+        }
         if (table.length === 0) {
           console.error('No articles tracked yet. Push a .sub file to start tracking.');
           break;

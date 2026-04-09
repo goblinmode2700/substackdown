@@ -354,6 +354,62 @@ describe('CLI: auth', () => {
   });
 });
 
+// --- doctor ---
+
+describe('CLI: doctor', () => {
+  beforeEach(setup);
+  afterEach(teardown);
+
+  it('reports issues when no auth configured', async () => {
+    const { stderr, code } = await runCli(['doctor'], {
+      cwd: tmpDir,
+      env: { HOME: tmpDir },
+    });
+    assert.notEqual(code, 0);
+    assert.ok(stderr.includes('doctor'));
+    assert.ok(stderr.includes('[!!]') || stderr.includes('issue'));
+  });
+
+  it('checks for manifest status', async () => {
+    const { stderr } = await runCli(['doctor'], {
+      cwd: tmpDir,
+      env: { HOME: tmpDir },
+    });
+    assert.ok(stderr.includes('manifest') || stderr.includes('Manifest') || stderr.includes('init'));
+  });
+});
+
+// --- export ---
+
+describe('CLI: export', () => {
+  beforeEach(setup);
+  afterEach(teardown);
+
+  it('errors without post-id', async () => {
+    const { stderr, code } = await runCli(['export']);
+    assert.notEqual(code, 0);
+    assert.ok(stderr.includes('Usage'));
+  });
+
+  it('rejects unsupported format', async () => {
+    const { stderr, code } = await runCli(['export', '123', '--format', 'pdf'], {
+      cwd: tmpDir,
+      env: { HOME: tmpDir },
+    });
+    assert.notEqual(code, 0);
+    assert.ok(stderr.includes('Unsupported') || stderr.includes('pdf'));
+  });
+
+  it('errors when no auth for export', async () => {
+    const { stderr, code } = await runCli(['export', '123'], {
+      cwd: tmpDir,
+      env: { HOME: tmpDir },
+    });
+    assert.notEqual(code, 0);
+    assert.ok(stderr.includes('Error') || stderr.includes('auth'));
+  });
+});
+
 // --- batch commands ---
 
 describe('CLI: batch', () => {

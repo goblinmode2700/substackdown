@@ -38,7 +38,7 @@ import { renderDocumentToHtml } from './html-emitter.js';
 import {
   pull, push, listDrafts, loadAuth,
   addPublication, listPublications, setDefaultPublication,
-  publish, schedule, unschedule,
+  publish, schedule, unschedule, checkOnline,
 } from './sync.js';
 import {
   initManifest, loadManifest, getArticleStatus, getStatusTable,
@@ -77,6 +77,10 @@ Cloud sync:
 Batch:
   batch push <glob>        Push multiple .sub files
   batch publish <glob>     Publish multiple drafts
+
+Diagnostics:
+  doctor                   Check auth, connectivity, and config
+  export <post-id>         Export post as standard markdown (--format md)
 
 Project:
   init                     Initialize .substackdown/ project tracking
@@ -136,6 +140,114 @@ function expandGlob(pattern: string): string[] {
   } catch {
     return [];
   }
+}
+
+function inlineToMarkdown(nodes: import('./types.js').InlineNode[]): string {
+  return nodes.map(node => {
+    switch (node.type) {
+      case 'text': {
+        let text = node.text;
+        if (node.marks) {
+          for (const mark of [...node.marks].reverse()) {
+            switch (mark.type) {
+              case 'bold': text = `**${text}**`; break;
+              case 'italic': text = `*${text}*`; break;
+              case 'code': text = `\`${text}\``; break;
+              case 'strike': text = `~~${text}~~`; break;
+              case 'subscript': text = `<sub>${text}</sub>`; break;
+              case 'superscript': text = `<sup>${text}</sup>`; break;
+              case 'link': text = `[${text}](${mark.href})`; break;
+            }
+          }
+        }
+        return text;
+      }
+      case 'hard_break': return '  \n';
+      case 'footnote_ref': return `[^${node.number}]`;
+      case 'inline_latex': return `$${node.text}$`;
+    }
+  }).join('');
+}
+
+function blockToMarkdown(node: import('./types.js').BlockNode, indent = ''): string {
+  switch (node.type) {
+    case 'doc':
+      return node.children.map(c => blockToMarkdown(c, indent)).join('\n\n');
+    case 'paragraph':
+      return indent + inlineToMarkdown(node.children);
+    case 'heading':
+      return '#'.repeat(node.level) + ' ' + inlineToMarkdown(node.children);
+    case 'blockquote':
+      return node.children.map(c => '> ' + blockToMarkdown(c)).join('\n');
+    case 'bullet_list':
+      return node.children.map(c => blockToMarkdown(c, '- ')).join('\n');
+    case 'ordered_list':
+      return node.children.map((c, i) => blockToMarkdown(c, `${node.start + i}. `)).join('\n');
+    case 'list_item':
+      return node.children.map((c, i) => (i === 0 ? indent : '  ') + blockToMarkdown(c)).join('\n');
+    case 'code_block':
+      return '```' + (node.language || '') + '\n' + node.text + '\n```';
+    case 'horizontal_rule':
+      return '---';
+    case 'pullquote':
+      return '> ' + node.children.map(c => blockToMarkdown(c)).join('\n> ');
+    case 'callout':
+      return '> **Note:** ' + node.children.map(c => blockToMarkdown(c)).join('\n> ');
+    case 'paywall':
+      return '---\n\n*The rest of this post is for paid subscribers.*\n\n---';
+    case 'subscribe':
+      return ''; // No markdown equivalent
+    case 'button':
+      return `[${node.text}](${node.url})`;
+    case 'share_button':
+      return ''; // No markdown equivalent
+    case 'image':
+      return `![${node.alt || ''}](${node.src})` +
+        (node.caption ? '\n*' + inlineToMarkdown(node.caption) + '*' : '');
+    case 'gallery':
+      return node.images.map(img => `![${img.alt || ''}](${img.src})`).join('\n\n');
+    case 'youtube':
+      return `[![YouTube](https://img.youtube.com/vi/${node.videoId}/0.jpg)](https://www.youtube.com/watch?v=${node.videoId})`;
+    case 'tweet':
+      return `[Tweet](${node.url})`;
+    case 'bluesky':
+      return `[Bluesky post](${node.url})`;
+    case 'spotify':
+      return `[Spotify](${node.url})`;
+    case 'vimeo':
+      return `[Vimeo](https://vimeo.com/${node.videoId})`;
+    case 'embed_post':
+      return `[Embedded post](${node.url})`;
+    case 'embed_pub':
+      return `[Embedded publication](${node.url})`;
+    case 'footnote':
+      return `[^${node.number}]: ` + node.children.map(c => blockToMarkdown(c)).join('\n  ');
+    case 'latex_block':
+      return '$$\n' + node.text + '\n$$';
+    case 'generic_embed':
+      return `<!-- ${node.name} embed -->`;
+  }
+}
+
+function exportToMarkdown(doc: import('./types.js').SubDocument): string {
+  const parts: string[] = [];
+
+  // Write YAML frontmatter
+  if (doc.frontmatter) {
+    const fm = doc.frontmatter;
+    const entries = Object.entries(fm).filter(([, v]) => v !== undefined);
+    if (entries.length > 0) {
+      parts.push('---');
+      for (const [key, value] of entries) {
+        parts.push(`${key}: ${value}`);
+      }
+      parts.push('---');
+      parts.push('');
+    }
+  }
+
+  parts.push(blockToMarkdown(doc.body));
+  return parts.join('\n') + '\n';
 }
 
 async function main() {
@@ -641,6 +753,110 @@ async function main() {
         const date = new Date(entry.timestamp).toLocaleString();
         console.log(`${date}  ${entry.operation.padEnd(12)} ${entry.file}  ${entry.postId || ''}`);
       }
+      break;
+    }
+
+    // ========== DIAGNOSTIC ==========
+
+    case 'doctor': {
+      console.error('substackdown doctor — checking your setup...\n');
+      let issues = 0;
+
+      // 1. Check config directory
+      const { existsSync: configExists } = await import('fs');
+      const { homedir: getHome } = await import('os');
+      const configPath = pathJoin(getHome(), '.substackdown', 'config.json');
+      if (configExists(configPath)) {
+        console.error('  [OK] Config directory exists');
+      } else {
+        console.error('  [!!] No config found at ~/.substackdown/config.json');
+        console.error('       Run: substackdown auth add <url> <sid>');
+        issues++;
+      }
+
+      // 2. Check auth
+      try {
+        const auth = loadAuth();
+        console.error(`  [OK] Auth configured for ${auth.baseUrl}`);
+
+        // 3. Check publications
+        const pubs = listPublications();
+        console.error(`  [OK] ${pubs.length} publication(s) configured`);
+        for (const pub of pubs) {
+          const marker = pub.isDefault ? ' (default)' : '';
+          console.error(`       - ${pub.name}${marker}: ${pub.url}`);
+        }
+
+        // 4. Test connectivity
+        try {
+          const hostname = new URL(auth.baseUrl).hostname;
+          const online = await checkOnline(hostname);
+          if (online) {
+            console.error(`  [OK] DNS resolves ${hostname}`);
+          } else {
+            console.error(`  [!!] Cannot resolve ${hostname} — are you offline?`);
+            issues++;
+          }
+        } catch {
+          console.error('  [!!] Could not check connectivity');
+          issues++;
+        }
+
+        // 5. Test API connection
+        try {
+          const drafts = await listDrafts(auth, { ...fetchOpts, maxRetries: 1 });
+          console.error(`  [OK] API connection works — found ${drafts.length} draft(s)`);
+        } catch (err: unknown) {
+          const msg = err instanceof Error ? err.message : String(err);
+          console.error(`  [!!] API connection failed: ${msg}`);
+          issues++;
+        }
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : String(err);
+        console.error(`  [!!] Auth error: ${msg}`);
+        issues++;
+      }
+
+      // 6. Check manifest
+      const manifest = loadManifest();
+      if (manifest) {
+        const table = getStatusTable();
+        console.error(`  [OK] Manifest found — tracking ${table.length} article(s)`);
+        const dirty = table.filter(r => r.dirty);
+        if (dirty.length > 0) {
+          console.error(`  [..] ${dirty.length} article(s) have unpushed local changes`);
+        }
+      } else {
+        console.error('  [..] No manifest — run "substackdown init" to enable tracking');
+      }
+
+      console.error(`\n${issues === 0 ? 'All checks passed!' : `${issues} issue(s) found.`}`);
+      if (issues > 0) process.exit(1);
+      break;
+    }
+
+    // ========== EXPORT ==========
+
+    case 'export': {
+      if (!subcommand) {
+        console.error('Usage: substackdown export <post-id> [--format md] [-o output.md]');
+        process.exit(1);
+      }
+
+      const format = getFlagValue('--format') || 'md';
+      if (format !== 'md') {
+        console.error(`Unsupported format "${format}" — only "md" is supported.`);
+        process.exit(1);
+      }
+
+      console.error(`Pulling post ${subcommand}...`);
+      const result = await pull(subcommand, undefined, fetchOpts);
+      const doc = parse(result.sub);
+
+      // Convert to standard markdown (strip @-blocks to HTML/markdown equivalents)
+      const md = exportToMarkdown(doc);
+      output(md);
+      console.error(`Exported post ${subcommand} as markdown.`);
       break;
     }
 

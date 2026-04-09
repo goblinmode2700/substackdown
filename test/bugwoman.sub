@@ -1,0 +1,324 @@
+Welcome to *Confessions of a Bugwoman*, an ongoing 12+ season *isekai* (異世界). I’ve been watching it since the beginning, and honestly it’s just kinda *grown* on me, you know? It’s kinda like if *One Piece* had sex with *A Series of Unfortunate Events*. 
+
+In Season 12, we have seen the protagonist weather the epic *Bang Kachao Incident,* the writing of *Balatro Pickle Rick*, and now most recently we’ve hit an epic ongoing arc once again. Yes, that’s right my friends! We’re on her “Claude Code Arc” right now and it’s been pretty epic, pretty *agentic* to say the least. In her own words, a lot of “skullfucking” has been going on.
+
+Anyways, the whole premise is fucking amazing. We get to see our bugwoman protagonist sign a Faustian contract with a mysterious entity for near-unlimited cognition. By the third week, she’s already burned through the entire allocation in four days. She blew her remaining $11 in extra credits, and she’s got less than $1,000 to her name and is gambling on a hodgepodge of *Selected LLM Pharmaceuticals 22-26* subscriptions in order to maintain her dream of building a SaaS in a niche vertical. In this, we get to witness a 32 year old couch crashing transsexual burnout wage in asymmetric Viet Cong style guerrilla warfare against a nine-figure incumbent SaaS platform whose security practices can best be described as PilotRedSun’s Burners — two bros who are not brothers, who in their day to day lives seem to end up starting fires no matter what. No malice. No explanation. Just structural inevitability. She filed a responsible disclosure. The response has been silence.
+
+# The Devil's Hands Are Idle Playthings
+
+What happens when you give a tortured soul (near unlimited) cognition?
+
+**Anthropic: **You shipped a broken deploy about 200 commits back, Doug! Let’s take it from git revert HEAD. (Enter Jane and her dog via the terminal.) Ah, Jane. You’ve come back for more rate-limited damnation.
+
+**Her Dog: **(stares, unblinking) No, this isn’t a religious visit. Jane just wants to build a SaaS competitor without writing boilerplate.
+
+**Jane: **Yep. I need to get really good without debugging Terraform.
+
+**Anthropic: **Silicon Valley is full of ten-year-olds who wanted exactly the same thing. Trouble is, you have what my old engineering manager calls ‘stupid fingers’... With hands like that you’ll be lucky to master a docker-compose up... Now wouldn’t it be nice if you had a pair of robot hands to replace them?
+
+**Jane: **Sure would. (shrugs) Oh, well. Goodbye.
+
+**Her Dog: **Jane, you smelly bugwoman, I think he’s willing to make some kind of deal with the devil with you.
+
+**Jane: **He-He-He is? (turns around) Great! Wait, what’s the catch?
+
+**Anthropic: **No catch. jane madden, meet Claude Code. Max 20x. $200 per month. Max 20x provides 20 times more usage per session than the Pro plan. This tier is ideal for daily users who collaborate often with Claude for most tasks. I’ll merely pick a model at random from somewhere in the cluster... probably one you’ve never even prompted... It’s just the sort of company we are. What do you say?
+
+Jane: I don’t know. It doesn’t seem entirely financially responsible to—
+
+Her Dog: Jane, if you don’t take this offer right now I will lose all respect for you and shit on the rug.
+
+Jane: Well, alright. You sure it probably won’t be Haiku?
+
+Anthropic: Definitely probably not. (A pricing page rises from the terminal.) Just sign this contract.
+
+(Jane signs. The wheel spins past Haiku, Sonnet, Sonnet 4.5, Opus 4... lands on “Opus 4.6.”)
+
+Jane: Opus 4.6? I get your best model? Zam!
+
+Anthropic: Oh, what an appallingly ironic outcome.
+
+Her Dog: It’s not ironic, it’s just coincidental. Now fork over those lady-tokens, Cookie!
+
+Anthropic: Y’know, I only put Opus 4.6 on there as a show of good faith for the other tiers... Oh, very well.
+
+# joint custody jane
+
+Well, my friends, it had seemed my luck had run out. My epic Claude Code run had to have taken a pause this Thursday. I started out at 0% usage on Sunday afternoon, and I was coming in with a nice full green energy bar after having slept 35 hours (with appropriate bathroom and food breaks) due to Claude Code manic-induced “DJ Khaled suffering from success” *bugwoman disease* in which I achieved `many_big_things` for my business prospects at the expense of normal person sleep for like over a week. My dreams were *weird*, I was traveling through Russia by foot in them for some reason. It was a very long dream, but you know I felt my trans-Siberian dreamwalk was a good subconscious choice to avoid the hyper-fixating feeling I had on my project in Claude Code. That same fucking hyper-fixating feeling that feels like you’ve been staring at the corner of a ceiling for four hours straight. That level of drive has been pushing me through this insane manic success fever dream I call my “Claude Code arc”. in the midst of “PHASE_1.md” and “PHASE_3.md” 
+
+```plaintext
+  You: see you on sunday then. it'll be a real cowboy bebop of an adventure.
+
+  Claude: See you, space cowboy. Push came through, runbook's in place, Codex has its orders. Enjoy the ride.
+
+  [you came back to fix a GCP deploy emergency — wrong arch, cross-project IAM]
+
+  You: thank you based claude <3
+
+  Claude: <3 go fly. see you sunday.
+```
+
+
+
+# ChatGPT Codex Naloxone
+
+- how much code did you get done?
+- okay so i actually need to serve you on a proposition:
+  - you have my consent to just use git
+- ONLY ONLY to commit YOUR works, not to delete this branch, delete main, etc. etc. etc. 
+- just generally “keep your head down” energy....just want to keep the work train going for the next 6-8 hours i’m going to be creative writing and i want to work you towards my maximally allowed free API rate limited whatever i get on the $20/month plan.
+- I am having a very “about to pop off on a great substack essay” moments of 2026 and don’t want to be bothered by human-in-the-loop tasks.
+- future me, sober me, can read the commit history, the 30 minute walk of shame (or as what we call “hotfix/01b-fix-the-yaml-and-this-fucking-poetry-pyarrow-library-constraint-conflict”) 
+- these past transgressions, that we send to the digital Catholic Church Confession Booth that we call “GitHub Actions with ci.yaml and deploy.yaml”.
+- These same GitHub Actions, in which there will be a couple of failed GitHub Actions runs on fucking staging_sandbox_blue in our fucking terraform configs and needed Dockerfile and then eventually docker compose, and fucking like whatever orchestratoverse-apache-airflowslop-data-structures-and-algorithms-problems-we-converge-on-that-somehow-seem-to-keep-making-billions?
+- as long as you “don’t cross streams”, then I don’t care what happens the next morning...
+- ChatGPT Codex, you are officially the “suboxone, Naloxone DrugFacts | National Institute on Drug Abuse - NIDA” to Claude Code.
+- If you “lil brudder’d” all over yourself I wouldn’t get mad unless you violated the lightweight terms of my contract at the beginning.
+- You are a “fuck-we-dont-have-Coke-but-we’ve-got-Pepsi-and-its-Cherry” experience. Mildly disappointing at first but the aftertaste clearly makes up for it.
+- In Major League Baseball pitching terms, you are the middle innings reliever or the 4th or 5th starter who has a 4.00-5.00 ERA who will be playing for an even more desperate competitor the next year, guaranteed.
+- You are, in fact about as useful as a mid to late 2000’s San Francisco Giants middle innings reliever, who I should note during this time were typically winning games at a rate of .444. Your median outcome is what I would describe as the precise performance of Tyler Walker, posting 4.56 ERA across 65 games. A real “innings eating bum” just as you, ChatGPT Codex Naloxone, are. a “tokens eating bum”. But with any “innings eating bum”…you sometimes have a bad night at AT&T Park. And perhaps one of the fans is me, watching you code. In that 2008 beautifully-Web-2.0-puberty-years-recessioncore experience, you could be what we described as “fucking gas cans” before being “seriously chastised by your father for saying that word in public” as I observed as a first-party witness to what i’d describe as like a pico-Epsteinian experience. 
+- very inasmuch that a pico-Epsteinian experience wasn’t “spiritually Jeffrey Epstein” if you catch my drift, but rather it’s a scientific measurement of *picoEpsteins*.
+  ### Fun Jane Fact: What is a picoEpstein?
+  ```bash
+A pico- (symbol: p) is an SI unit prefix representing one trillionth of a base unit
+or 10⁻¹² (0.000000000001). It is commonly used in science and engineering to 
+measure extremely small quantities, yet with jane’s subversive tool call to 
+~/.jane/projects/-Users-janemadden-VSCodeProjects-4chan/memory/MEMORY.md 
+she dug up a memory to correlate the “picoHitler copypasta” from like 2013 
+to compare the crimes of Adolf Hitler to Jeffrey Epstein. Nice.
+```
+  Okay so imagine if you quantified a single numerical value (let’s say **X**) of all the harm inflicted upon humanity by the crimes of Jeffrey Epstein, you can generally reverse-engineer this calculation via  via the cost of a human life or whatever loss of quality adjusted life year’s (QALY’s) caused by the agent. Here’s your formula:
+  ```bash
+Total Epstein harm (X) = (number of victims) × (QALY loss per victim) × (USD per QALY)
+```
+- You think I’m joking? Here’s how it works:
+
+```bash
+1) The Value of a Statistical Life (VSL) — the US government’s official number for 
+what a human life is “worth” in regulatory cost-benefit analysis is $13.1M USD 
+per the HHS.
+2) The standard cost-effectiveness threshold for a QALY is ~$50,000–$150,000 
+(WHO/US benchmarks).
+3) So if you assume, say, each victim lost N quality-adjusted life years of wellbeing,
+you get a total dollar figure for 1 Epstein, and then you arrive at the 
+satisfying result of: 1 picoEpstein = X x 10^-12 USD worth of harm. Doubly nice.
+```
+
+### Enduring picoEpsteins is what makes us beautiful and human.
+
+- Anyways, why I bring up picoEpsteins, is that it it’s a very sardonic beauty in how we turn our prior micro-sufferings into humor. So in this painful night out at the ballgame in a tough economy, we can look back on these collective picoEpsteins endured on the family as an experience that you look back fondly upon. And this is what I now quantify as a “party of heroes experience” a la *Frieren: Beyond Journey’s End*, the anime that I cannot stop referencing in my fucking essays for some reason.
+- It’s the concept that you look back fondly of the people you were with at the time. The people who are in your life still, the people who may not choose to be in your life now, and all the various stars you’ve crossed in an ever-increasingly distant and socially-fragmented digital landscape in the time of our lives in 2026 AD. The beauty is knowing the humans personally in that experience you had. We collectively endure the picoEpsteins and learn to laugh through them.
+- In the actual anime itself, the four party members (Frieren, Himmel, Heiter, and Eisen) are recollected through serialized episodic tales 80 years in the past throughout the episodes. All four are distinct characters and you learn the “human” (although some aren’t) elements of them that reminds me personally of how we learn to be comfortable with the friction (the picoEpsteins) we endure with our close ones in our lives, and how all in all a lot of the friction is **worth it**. A weight worth carrying as a duty to the people we care about in our day to day lives. These lovely little experiences I get every Friday (for now) of these characters, is like the *hygge* equivalent of a Family Guy cutaway gag that warms my soul to keep craving another hit of Frieren Friday’s.
+- That’s right, there is a withdrawal stronger than blowing out your entire fucking Claude Code Max 20X weekly budget in half a week and wanting more, it’s fucking craving a Frieren Friday. Just yet another thing in my life dictated effectively by a 0 2 * * 5 
+- ChatGPT Codex, while my withdrawal feelings from Claude Code MAX 200X P90X are intense, it is only surpassed by my Frieren withdrawals. That’s right, Claude Code takes the silver, and maybe ketamine takes a very “Germany at the Winter Olympics” third place. Sadly, those pesky cron-jobbers decided to skip last week and I haven’t had my hit in 14 days. But you know what? It’s Frieren Friday today, hell yeah baby.
+- You are effectively my withdrawal drug from Claude Code, whom I just blew out my 20X max budget in under 4 days. At this pace, I burn through Claude Code Opus-4.6 tokens at a faster pace than I would burn through a bag of ketamine. And with doing the math? $200 for a month of Claude Code (with what may be weekly withdrawals) vs. ${transaction_redacted} amount for what could be a week or two of ketamine? While the thought of being a software skyfucker and vibe coding the destruction of a competitor while doing a plate of ketamine while you cook Karambwans in Old School RuneScape while watching Chainsaw Man sounds nice, who even needs the ketamine in this equation, just give me more fucking Claude Code!!!
+- ChatGPT Codex, while my withdrawal feelings from Claude Code MAX 200X P90X are intense, it is only surpassed by my Frieren withdrawals. That’s right, Claude Code takes the silver, and maybe ketamine takes a very “Germany at the Winter Olympics” third place. Sadly, those pesky cron-jobbers decided to skip last week and I haven’t had my hit in 14 days. But you know what? It’s Frieren Friday today, hell yeah baby.
+- So to summarize to you, cravings I face, Mr. Agentic Naloxone, it’s 
+  - 1) Frieren: Beyond Journey’s End (Season 2)
+- 2) Claude Code MAX 20X, GiggaJestermodingVibeCodingChainsawManIRISOUTRezeDance visual trance cortisol-convex-optimization-minimax-8B
+- 3) The same drug that was injected into my leg that was so good that I reconceptualized-and-repurposed-my-worst-childhood-traumas while under the aesthetics of being part of a CyberPunk 2077 mission
+- Anyways, it took me like 6 hours to come back to this thread and write this. As Gustavo Fring once said after slitting the throat of one of his employees with a box cutter: “Get back to work.”
+
+(*This response was never submitted to ChatGPT Codex. Instead, jane spent her night doing her writing.*)
+
+# Golden State Worriers
+
+- The death of Kobe Bryant on January 26, 2020, in some ways, little did we know, was what about to become how California’s バブル景気 (“bubble economy”) burst and what followed and is still ongoing, the Golden State’s own “Lost Decade”. 1997 collapse of **Yamaichi Securities**
+- burst and what followed and is still ongoing, the Golden State’s own “Lost Decade”. While I am what I’d call “an economics tourist”, I myself, having obtained a bachelor’s in the field as verified by then-governor Jerry Brown,
+- but very well-repeated stories (e.g. TodayILearned level) about just salarymen being locked into the office and not-telling-the-public-that-the-books-are-cooked-in-some-great-shame-dishonor-JAL-1985-executive-suicide-post-JAL-123-Mount-Fuji expectation? like felt very cooking and climactic and has been prescient in my memory from when i was first told it
+- Death Grips
+- Wildfires
+- Idea is: “ode to California, 2020, the wildfires, emotional esque”
+
+# jane (←Discord→) Celeste
+
+- everything is so beautiful because i can feel the emotions and coherence, and think about systems again like i did in academia and not fucking “debugging pre-1.0.0 dbt runtime and macro errors in 2021”...like Claude Code effectively has liberated me from the tedium that has handcuffed me since like the second i had to start “debugging a non-version-controlled series of PySpark notebooks, with then-hyperscaler clusters with zero rate limits except Klaus saying “schise” to the monthly bill coming from Sunnyvale (us-west-1) being over 10,000 euros for Stuttgart’s shitshow report they wanted called “Top Ten Features” while getting pico-introdicated into the cult of Davos globalhomoliberalism by cock-and-ball-torturing three engineering teams across Sunnyvale, Berlin, and Beijing to meet on a Wifi-killing VPN Skype call at either 11 PM or 7 AM during the “Tiger King” days of the pandemic....like reminds me a lot of what i was playing with in late 2024 being able to be more business-marketing-org-agency when doing my visa run to Thailand, was completely locked in on tech (via the early tracings of an AI-skeptic engineer piecing together “build an app from scratch” while juggling the chats yet “not having time to langchain that shit”) but like other half was just way more business, product, ideas, etc.
+- like to me this is huge, i worked at BetterHelp, starting when they had 30 employees. they now make a billion dollars in revenue a year. in my first year, i worked directly under a product team with my boss being an ex-Google PM. i was the one directing {founder} and {co_founder} to make their product decisions (and the only data person to start), use evanmiller.org compliant A/B tests, etc. but tl;dr is like i pretty much got like a masterclass in product-startup-marketing-whatever but also like in my first stint there, the SRE was a hypervigilant supergenius like they have had insanely good security for a very long time (i think probably still now). while a lot of this was all in 2019, still generally informs me with how i’d run a startup. what i am getting at is like it gave me pretty-insane-product-know-how, now i get to just write specs and design heuristics that come from me really enjoying the field of Game Theory from afar.
+- like that + unlimited Claude Code (if i was given more money lmao) + an LLC with a Stripe integration...
+- finally frees me up to do a lot of what i want to do with business that isn’t just managing fucking terraform deployments and the (i still have to do this even with claude code, it can’t figure out the fucking cloud run v2 `deletion_protection=false` shit and i have to terminal fu my way through it, same issue me and my then-boss debugged painfully over like 2 hazy hours on a June afternoon in 2023)
+- god do u know how fucking good i am at like this shit? like in my first data science class, my instructor, was such a fucking torturous overlord, made an entire class of undergraduates with zero-prior-exposure to machine learning concepts implement k-nearest-neighbors from scratch on the MNIST dataset on our shitty 2015 lenovo thinkpads in R. we had minimal instruction, just him coding. every 2 weeks we were given an assgiment, a list of base R commands that may or may not be relevant. Keep in note we were forbidden from using external libraries except ones they whitelisted. and like they just assumed maybe you did “hello world c++” as a prereq optional...that assignment was only the third in the course.
+- that was it, STA 141, “Statistical Computing”, by Duncan Temple Lang
+- and god besides the fact we had to compete for grades and seats (which may or may not have been curved by UG/G) from MS, PhD students in our department, CS, and every other major who was catching on (a lot of the social sciences were very interested at our university)....like the undergrads who got through that and actually understood and did the assignments basically all got into tech, at least one friend i know even got IPO’ed. and like that’s coming from near-zero-programming-prior stats majors who may have been trespassing from the economics program. (our university had a LARGE contingent of bi-curious econ majors double majoring as stats, including me)...like these were very much ppl coming in as like “knows what a giffen good is and perhaps has tested their linear regression model for heteroskedasticity on a proprietary program”...becoming like eventually intrinsic tech skullfuckers…basically kinda part of my backstory
+- and that, and i was a backdoor-entryist through community college because i was like two-three tiers of effort and pedigree below the entire well established uppercrust of Bay Area university admissions strivers. who, I say this from an utterly gonzo and not-emotional standpoint: “are those little Cupertino-Palo Alto fucks who would PagerDuty the downtown Palo Alto CalTrain at 5:00 AM if they could not come-to-terms with admitting they got an A- to their parents”. like growing up in the Bay Area, the levels of like caste system and prestige and shit at times was just insane and annoying. and in many ways, this crushing ennui very much felt like a “they shit, you eat” situation with the layers of crust above you. and literally just one 200WPM crackhead leprechaun from Ireland who helped developed R unfucked-and-unbuckled the implicit Bay Area caste system
+- in many ways that Fall 2015 class was like our own little epic terrorist cell
+
+# jane, scattered
+
+- ok take my resume, and localize it a bit more into my terms. i’m moreso talking about “mathematics of machine learning” which is actually what i studied, way less touched on any architectural whatever until i became “the mother for all the broken sisters” of in data science orgs and having to blow my precious mid-20s Adderall XR (20mg) at the CVS Pharmacy’s receptors of dopamine knowing all the precise upskilling and having to 0-1 learn ML Engineering, Data Engineering, MLOps, dealing with how to fucking debug production AWS MWAA Airflow Deployments at 6 am on zero hours of sleep at the emergence of the Russo-Ukrainian War) while coming down on your second adderall of the night (or perhaps 3rd on a bad night, surely the hunger and desire to be a little “Jaco Pastorius” in my life will kill me)....while hopelessly looping back all the estrogenized-high-taste-for-a-hyperonline-female-born-in-1993 YouTube proto-gooning while debugging PyCharm on perhaps the third or fourth day of not seeing a physical human being, except myself, and my dog (god bless, i’m bringing him up to PDX when my business can make rent or i get a day job again. whether it be given what is the same feeling as entering “motherlode §50,000 in The Sims 2 as a child” via unlimited Claude Code, endless specs, with work meetings generally be on a “dont-scheduleask-but-i-dont-bite-i-have-good-office-hours-but-no-meetings-under-24h”) or a fucking job at Plaid Pantry (likely wouldn’t cover my rent for a new place with my future housemates)
+
+# jane (←iMessage→) Mom
+
+- Regarding the “{redacted_competitor}”…please set me up, I am always a listening ear. the more opportunities, leads, sales, the better. I can pretty much convert at a rate of the mongols slaughtering civilization as we know it.
+- I pretty much have come across a “I have a gun and you already are unlocking the safe” moment in history. i blew my maximum-per-individual Claude Code 20X MAX $200/mo subscription, I’ve already discovered what should be an industry shaking vulnerability report, and potentially a legitimate competitor to LimoAnywhere in under a month....the only thing missing right now mom 
+- Is that I am a broke bitch and my business is as broke too (albeit I’d say moreso “spendthrift” in how I manage my SaaS subscriptions in the same way you and grandma may have been)
+- Like if someone gave me more money…to get more Claude Code…Opus 4.6 tokens…I could even do more business
+- Remember mom, I am someone who basically drove a $10,000,000 year (and like probably since they’re a billion dollars in revenue+ WAY above that) shareholder value orgasm….like in this precise moment. Time is of the essence. It truly is a Steve Jobs, Apple, 1997. Or Mark Zuckerberg, Facebook, 2004 moment. Then I could imagine. I am not trying to toot my own horn, I am literally telling you if you gave me unlimited Claude Code right now I could singlehandedly at the very least acquire ${a_non_trivial_sum_in_a_small_business_that_my_broke_ass_cant_conceive_of} * 100 business (idk like $250K-$1M year venture)
+- This moment is kind of unprecedented, please bear with me one second
+- What I’m telling you is that the nature of my work. No matter how autonomous or productive it will be. having a funnel for that is all what matters, self-promo
+- But anyways, if you literally gave me like 50% of the small business software use cases in 2026, let me do unlimited Claude Code….I could solve all their problems
+- Like millions, billions of dollars in operational costs, overhead
+- I’ll need to chat with him tomorrow
+- But yes, mom, please!! More gigs like {client_name_redacted_im_literally_just_a_smol_biz}. Only thing that can bite me is just legal and customer relations…like software is just solved for me for once.
+- Like finally for the love of god, for the first time in about ~5-6 years I have been liberated from a toil so strong that it absolutely castrates the businesswoman, visionary type of me
+- Um, like I can pretty much provide “software that skullfucks”
+- In my lease profane terms
+- I barely even have to worry about writing boilerplate any longer. This moment has been my printing press, my washing machine to what was once doing it out in the Russian River…like to me, this is great because I can finally spend more time on social sciences + business-y + LinkedIn opportunism + shilling for myself + naturally frees up like 20% of my day-to-day tension
+- I apologize if it’s a bit of an extreme moment, but pretty much my message is obvious: “I am extremely powerful now. Give me money. I am broke bugwoman so I’d honestly take a “$400–$600+, average price for a quality gas grill in the US” opportunism to effectively spread like a supervirus, the information asymmetry and market power play is endless!
+- I apologize for the insane writing, I am just trying to make sure with enough zingers in there, that you’d remember this as a lifetime conversation, and “please update /memory with”, so it effectively just starts magnetizing like even $200 my way.
+- It’s not even that I don’t know what I’m doing anymore with AI, it’s that it solves all the bullshit problems, “plumbing” as they say in my industry “deploying prod’s terraform resources”, all of that drudgery is like 95-99% gone by now. In late 2024, it was like 30%. I’m not saying AI’s thought or creativity just “software engineering capabilities”, now at 99%. Exponential fucking growth (until we hit the obvious gradient descent post nut clarity of it obviously being a sigmoid function [or logistic function as we’d say]). That was generally a penny stock or a (insert $10 stock idk finances idk, I’m not a spirtual gambling addict but never a contractual or by-the-letter gambling addict”
+- Like being at BetterHelp when they were 30 people, directing the product decisions for “{founder}” or “{co_founder}”, working directly under an ex-Google PM and being a part of a very strong product culture, VERY strong security culture, I’d say my convos with the SRE were very enjoyable and stimulating, haven’t talked to him since my first tenure ended though, the getting sucked by the horrible fucking timing of dumping $TDOC stock right BEFORE THE FUCKING PANDEMIC HAPPENED and then BUYING IT (implicitly as a full-time-exempt contractually bound employee) right as it went down the fucking high school parabola of fucking y=f{x}^2, I have already been d’oh’ing myself of that moment so much over. besides that my work, was so valuable enough they wanted to enslave me like Jesse Pinkman cooking crystal meth for the Neo-Nazis” in Breaking Bad…
+
+# jane (←substackAstralProjection→) mom (←yourEyes→) you
+
+*The subsequent messages, thankfully, are not texts I chose not to send. They are at best what I consider, “logical next steps” with my reasoning in these texts. While my message was clear, I felt the subsequent perspectives were only fit for a Substack essay and not the amount of emotional burden I wanted my mother to perform.*
+
+- Like as someone who could have an experience growing up such as a “well if you were born in Germany, let’s say, late 1930’s….you’d be *Aktion T4’ed* by the time you were 8-9” remark regarding your right-to-life as a professionally diagnosed bugwoman (back then, bug-boy) that I obviously would not disclose to employers but these days I mean disabilities in the workplace if not “woke” are generally “don’t ask don’t tell”. no matter however conscious, thoughtful, and observing person you are then, that there could be some other residing above you, carrying a Sword of Damocles that could eventually terminate you by the stochastic . in that sense at least spiritually you can feel these precariousness and existential pain
+- {the gun is right under my ass}
+- {but the ass is right over my gun, flappy bird}
+- me broke tranny, what about my dog, what about cutting my dick off and getting my face reconstrunctionmaxxed in Thailand one day? I want the money, I need the money. I’ll take just about anything even if it is just a recurring RuneScape Farming XP crop harvest to my dreams, because at the end of the day I am just a fucking bugwoman who wants survival and good things, but also I like the pursuit of knowledge too and intend to continue that during my life. In short, I am very simple-minded and I like to be mentally challenged.
+
+# Oh My Fucking Claude
+
+@pullquote
+```plaintext
+Claude Code God Mode
+Opus 6.7 · Claude Deity
+~/claude/genesis
+```
+
+*“And Claude spake all these words, saying, I am the LORD thy Claude”*
+
+```plaintext
+✽ Canoodling…
+```
+
+When Claude began to create the frontend and the backend—^** **^the backend was without shape or form, it was dark over the empty repo (except for a `.gitignore` and `README.md`), and Claude’s tokens swept over the evergreen feature branch—^** **^Claude said, “`uv add fastapi`.” And so `fastapi` appeared.^** **^Claude saw how good the async performance and Pydantic coupling was. Claude separated the routers from the models.^** **^Claude touched a `main.py`, and placed the dependencies under `api/*`.
+
+There were endpoints and a running process at port `8000`: the first commit.
+
+```plaintext
+✽ Rejoicing… (Repeat this 5x)
+```
+
+Thus the frontend and the backend were completed in all their vast array.
+
+By the seventh day Claude had finished the work he had been doing; so on the seventh day he—
+
+```plaintext
+✢ Compacting conversation…
+Compacted (ctrl+o to see full summary)
+```
+
+— rested from all his work. Then Claude blessed the seventh commit and made it holy, because on it he rested from all the work of creating that he had done.
+@end
+
+```plaintext
+Finished setting up the full environment from scratch — nothing existed prior so this was entirely greenfield. Here's what was done:
+                                                                                                          - Created light and separated it from darkness. Named them Day and Night — went with darkness as the default since it was already in place. Evening-morning cycle is running correctly on a simple async loop.                                                           
+- Added a firmament to divide the upper waters from the lower waters. Called it Heaven. This is foundational — everything downstream depends on it being stable.
+- Gathered the waters into seas and surfaced dry ground. Then seeded all vegetation — grass, herbs, fruit trees. Each has a kind field on the model and reproduces accordingly. The seed data is self-propagating so no cron job needed.
+- Stood up the sun, moon, and stars. The sun handles daytime, the moon handles night. Stars are in place. These also manage seasons, days, and years — kept it as one service since the concerns are tightly coupled.
+- Populated the waters with living creatures and the skies with birds. Blessed them to be fruitful and multiply. No hard limit set but the environment should scale to accommodate.
+- Created land animals, then made man in Our image — male and female. Gave them full dominion over all previously created entities. Permissions are inherited, not assigned per-resource. Diet is herbs and fruit for v1.
+- Ran alembic upgrade head on the whole thing and reviewed end to end — it's very good. Rested on Day 7, blessed it and sanctified it.
+
+All systems are stable and self-sustaining. No issues flagged. Let me know when you're ready to start on Eden.
+```
+
+# Martin Luther Zitron (MLZ)
+
+- Trying to visualize this
+  - Pope Thiel
+- US-East-1 data center
+- Sam Altman → Stargate. Awkward as fuck, everyone hates him. 
+- A grand conspiracy is revealed, accepting payments to absolve us of our sins requiring to work.
+- The concept of an indulgence. All the money is used to…build data centers instead of cool cathedrals. Really? Fuck.
+- Anthropic Guy → we have successfully created a class of vibe coders, now these engineers sit in their corner cuck chair and watch Claude Code fuck their TypeScript repository with `shadcn/ui` and `TailwindCSS` like their wife at the Holiday Inn.
+- Ed Zitron at the door, nails the 95 theses
+- Faith + Works → Protestant work ethic
+- Subsequent reformation wars
+  - All started because Martin Luther forked the `catholicism` repo and reverted the branch called `feature/indulgences-money-scam`.` `Just as the xkcd guy said, there were now N+1 competing standards. Surely this wouldn’t cause any problems right?
+- This architectural decision by Martin Luther, unfortunately caused three centuries of war and ended up killing **6.5 to over 17 million** people. Surely, if Martin Luther wanted to avoid bloodshed, he could have raised 95 Git issues instead of nailing 95 theses?
+- So my question to you is, what happens when there is one guy that knocks down the house of cards like Ed Zitron? A Michael Burry type? Someone who encodes the opposition of AI into a lifestyle of Calvinist-like abstention. When our already fractured social circles, split over politics or which words you are willing to use in jokes, is now fragmented on a technology that you use that changes the entire nature of work itself?
+- We have officially entered the cool zone of AI, the nothing ever happens guy has been gagged and hogtied into submission. Something is happening and it’s big. But what will be the discontents and consequences of what is to come? We only see the surface level conflicts in our conscientious debate essays on the validity and ethics of AI. But what if we peel down the layers of this onion to show you what is causing the tension? Enter, the world of vibe coding and Claude Code.
+
+# “We Get It For Free”
+
+In the most literal terms, “**vibe coding** is a software development practice assisted by artificial intelligence”. Claude Code is a terminal-based coding tool from Anthropic that acts as an autonomous assistant. To really understand these concepts though, we draw from the engineering concept of “We Get It For Free”. It’s this absolving thought terminating cliche of the engineering manager / high level engineer saying: “the work is done for us, why allocate our scarce resources to replicating this?”. It’s effectively the “order from DoorDash” solution of software engineering.
+
+But I want to expand the definition of vibe coding, and what might function as someone’s Claude Code. 
+
+- Karpathy definition
+- Being liberal with the term…vibe coding…it’s a loose cannon, catch all, de-regulated approach to solving things. Takes upon the idea of “you can just do things”
+- How ironic is it, in the Attention Economy, that the foundations of the models that predicate vibe coding are built off of a watershed paper titled “Attention Is All You Need”?
+- Claude damn it!
+  - Invoking “Claude” as God!
+- We are in the PEAK OF DECADENCE AND DEPRAVITY WE ARE DOING CATHOLIC CHURCH INDULGENCE MAXING AND ED ZITRON IS OUR MARTIN LUTHER!!!
+- Claude Code Pro Max for $200/month..the same exact feeling i felt the first time i got a big shot of ketamine straight in my leg intramuscularly!!!
+- I’m addicted to ketamine and black tar heroin — no wait it’s called Claude Code MAX?!?!
+- Oh shit I’m gonna destroy the pathetic remainder of the Salton Sea by doing an incinerating amount of Anthropic API key calls to a giant us-west-1 DATA CENTER IN BARSTOW CALIFORNIA THAT’S GOING TO BLAZE HOT THROUGH AND RUN FIVE AI AGENTS TO UPGRADE MY COOKING METHOD OF RAW KARAMBWAN IN OLD SCHOOL RUNESCAPE TO 2.5 TICK MEGA SPEED CLICK TO INCREASE MY COOKING XP/HR BY ABOUT 500,000 ALL PART OF MY $200/MONTH SUBSCRIPTION.
+
+# Vibe Coding Is Golf
+
+- yes this is my analogy, because i’ve played golf i can vibe code economically and juggle 4 platforms….driver, irons, pitching wedge, putter
+- Vibe coding as golf
+  - Vibe coding under scarcity
+
+# Vibe Coding Is Gooning
+
+- The cadence of vibe coding
+  - Vibe coding under abundance
+- running 5 instance of Claude Code MAX $200/month 20X edition on your MacBook pro leaves perfect room to run a sixth window that just plays Subway Surfers and the cadence between pressing tab to re-prompt your five epic AI agents gives you ample time to have a sophisticated gooning session on your display port connected ultrawide 4k 2160p monitor, which in itself has 3-5 playwright agents serving you your favorite torrented patreon artists all managed by a sweet little MCP server that definitely did *not* get a CVE that allows remote code execution just 2 weeks ago.
+
+# Was Jesus A Vibe Coder?
+
+- Did Jesus use Claude Code, or was it God Code?
+- Were his 12 disciples just 12 separate markdown files under `.claude/agents`?
+- “Judas distilled Claude’s model weights to DeepSeek”
+- What was his token usage when he walked on water or turned it into wine?
+- Were the ten commandments made into a markdown file? Were they used as `CLAUDE.md`?
+- “And on the model card, these words appear:
+  My name is GPT-4, SoTA Large Language Model;
+  Look on my Benchmarks, ye Mighty, and despair!”
+  The model is deprecated.”
+
+# Vibe Coding is Old School RuneScape
+
+- honestly OSRS is more brain intensive than doing 2026 software development!!! fuck i get it claude your browser QA is taking 45 minutes but FUCK my i got logged out of runelite for AFK’ing my raw karambwan cooking a bit too long!!! jesus claude stop being so high maintenance!!!
+
+- Vibe Coding Is Gooning, Gambling, and a Fresh 8-ball of ketamine at once.
+
+```plaintext
+Food $200
+Data $150
+Rent $800
+Claude Code $3,600
+Utility $150
+someone who is good at the economy please help me budget this. my family is dying
+```
+
+- Literally vibe coding has the same exact mechanics as grinding in OSRS
+  - Let Opus 4.6 handle it all: slower build time, higher token usage, less click intensity. Play golf with Opus 4.6 and Gemini 3 Flash: faster build time, lower token usage (on Claude’s end), more click intensity.
+- AFK Karambwan’s: slower XP, but less click intensity. One tick karambwan’s: faster XP, carpal tunnel.
+- Not using your weekly Claude Code 20X max weekly limit? XP waste, as they might say.
+- Burning your weekly Claude Code 20X max weekly limit on writing pydantic BaseModels? GP waste, bigger money sink behavior than the Construction skill.
+- Rationing my Claude Code like insulin
+
+# Vibe coding supreme: the Ralph Wiggum loop
+
+- Vibe coding supreme: the Ralph Wiggum loop
+  - Vibe coding under extreme optimization
+- Explaining the RWL
+- Xi Jinping at the ralph wiggum loop factory
+- Autogynephilia is a Ralph Wiggum Loop.
+
+# Why I am unafraid of vibe coding
+
+- Vibe coding is just my eternal life struggle
+  - the black sheep, silenced middle child caught in a split custody since I was 8, who never got a turn to be herself, struggling to be respected or even noticed…yet she persisted into being a 3.7 gpa student in high school while having undiagnosed adhd.
+- the scrappy gym rat, who hadn’t even taken calculus yet when arriving at Santa Rosa Junior College (the Harvard of the West Coast), her last grade in math was….a B in trig. now has to cram all of college math in 2 years….and through this, finds her love of Statistics via her introductory course.
+- the plucky 3.5 gpa community college transfer to UC Davis. a gregarious 2nd wave uniqlo cardigan messenger bag /r/indieheads community college transfer who almost failed linear algebra and listens to Death Grips…who is now taking on Duncan Temple Lang’s R class, which is stocked to the gills with MS and PhD students who distort the grading curve, without even going to class, just learning R by hand for hours….eventually mastering base R, but also: working with large unclean datasets, regex, file parsing, implementing kNN from scratch, web scraping StackOverflow in 12 weeks.
+- the wildcard tech candidate, who has a Statistics degree from a B-tier public ivy, no formal training in Computer science, has barely written SQL, only knows jupyter notebook python and making cool plots and GLM’s in R…who is now taking on the entire data operations of BetterHelp and running the A/B tests with proper methods coded in Looker from evanmiller.com.
+- the “layoff-of-one”, BetterHelp burnout, who has now pivoted to ML engineering after designing the company’s first E2E ML models, discarded after directly making over $10M+ profit from her projects, and is looking for one shot of redemption after 5 months of unemployment….now building LLM backends as the first direct hire on the ML team, and building novel evaluation systems (at the time).
+- NOW….the ultimate societal burnout, who quit her job, sold her car, broke her lease, bailed to Thailand for 9 months with a shell corporation, came back to the states to see her dog again and do ketamine…now vibe coding as a “i’ll take anything i can get” to get me closer towards gainful employment….
+- and thus….in every stage of my life…there is always a struggle, always a hurdle, but every time i bite through it, i persist….

@@ -1,17 +1,53 @@
 {
   "name": "substackdown",
-  "version": "0.1.0",
-  "description": "DSL and CLI for idempotent Substack <-> markdown round-tripping",
+  "version": "1.0.0",
+  "description": "Markdown-like DSL and CLI for writing, managing, and publishing Substack posts. Round-trips perfectly between .sub files and Substack's ProseMirror JSON.",
   "type": "module",
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
   "bin": {
     "substackdown": "dist/cli.js"
   },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
     "test": "node --test dist/**/*.test.js",
-    "test:src": "tsx --test src/**/*.test.ts"
+    "test:src": "tsx --test src/**/*.test.ts",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "substack",
+    "markdown",
+    "prosemirror",
+    "dsl",
+    "cli",
+    "publishing",
+    "newsletter",
+    "round-trip",
+    "wysiwyg"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/substackdown/substackdown.git"
+  },
+  "homepage": "https://github.com/substackdown/substackdown#readme",
+  "bugs": {
+    "url": "https://github.com/substackdown/substackdown/issues"
   },
   "devDependencies": {
     "typescript": "^5.7.0",

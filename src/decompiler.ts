@@ -291,7 +291,7 @@ function renderInlineNode(node: InlineNode): string {
       return text;
     }
     case 'hard_break':
-      return '\\n';
+      return '<br>';
     case 'footnote_ref':
       return `^[${node.number}]`;
     case 'inline_latex':

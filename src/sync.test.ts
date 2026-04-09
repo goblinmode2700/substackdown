@@ -236,19 +236,19 @@ describe('pull', () => {
   it('throws on API error', async () => {
     mockFetch(401, { error: 'Unauthorized' });
     const auth = { sid: 'bad', baseUrl: 'https://test.substack.com' };
-    await assert.rejects(() => pull('123', auth), /API error 401/);
+    await assert.rejects(() => pull('123', auth, { maxRetries: 0 }), /401/);
   });
 
   it('throws on 404', async () => {
     mockFetch(404, 'Not found');
     const auth = { sid: 'test', baseUrl: 'https://test.substack.com' };
-    await assert.rejects(() => pull('999', auth), /API error 404/);
+    await assert.rejects(() => pull('999', auth, { maxRetries: 0 }), /404/);
   });
 
-  it('throws on 500', async () => {
+  it('throws on 500 after retries exhausted', async () => {
     mockFetch(500, 'Internal error');
     const auth = { sid: 'test', baseUrl: 'https://test.substack.com' };
-    await assert.rejects(() => pull('123', auth), /API error 500/);
+    await assert.rejects(() => pull('123', auth, { maxRetries: 0 }), /500/);
   });
 });
 
@@ -311,7 +311,7 @@ Content
   it('throws on API error', async () => {
     mockFetch(401, { error: 'Unauthorized' });
     const auth = { sid: 'bad', baseUrl: 'https://test.substack.com' };
-    await assert.rejects(() => push('Hello\n', auth), /API error 401/);
+    await assert.rejects(() => push('Hello\n', auth, { maxRetries: 0 }), /401/);
   });
 });
 
@@ -376,7 +376,7 @@ describe('publish', () => {
   it('throws when prepublish fails', async () => {
     mockFetch(400, { error: 'Validation failed' });
     const auth = { sid: 'test', baseUrl: 'https://test.substack.com' };
-    await assert.rejects(() => publish('123', {}, auth), /API error 400/);
+    await assert.rejects(() => publish('123', {}, auth), /400/);
   });
 });
 
@@ -451,5 +451,93 @@ describe('fetchWithAuth headers', () => {
     assert.ok(headers instanceof Headers);
     assert.equal(headers.get('Cookie'), 'substack.sid=my-secret-sid');
     assert.equal(headers.get('Content-Type'), 'application/json');
+  });
+});
+
+// --- Retry logic ---
+
+describe('retry logic', () => {
+  beforeEach(() => { setupHome(); saveFetch(); });
+  afterEach(() => { teardownHome(); restoreFetch(); });
+
+  it('retries on 429 and eventually succeeds', async () => {
+    mockFetchSequence([
+      { status: 429, body: 'Rate limited' },
+      { status: 200, body: [] },
+    ]);
+    const auth = { sid: 'test', baseUrl: 'https://test.substack.com' };
+    const drafts = await listDrafts(auth, { maxRetries: 1 });
+    assert.equal(drafts.length, 0);
+    assert.equal(fetchMock.mock.calls.length, 2);
+  });
+
+  it('retries on 500 and eventually succeeds', async () => {
+    mockFetchSequence([
+      { status: 500, body: 'Server error' },
+      { status: 200, body: [] },
+    ]);
+    const auth = { sid: 'test', baseUrl: 'https://test.substack.com' };
+    const drafts = await listDrafts(auth, { maxRetries: 1 });
+    assert.equal(drafts.length, 0);
+    assert.equal(fetchMock.mock.calls.length, 2);
+  });
+
+  it('does not retry on 401', async () => {
+    mockFetch(401, 'Unauthorized');
+    const auth = { sid: 'test', baseUrl: 'https://test.substack.com' };
+    await assert.rejects(() => listDrafts(auth, { maxRetries: 3 }), /401/);
+    assert.equal(fetchMock.mock.calls.length, 1);
+  });
+
+  it('does not retry on 404', async () => {
+    mockFetch(404, 'Not found');
+    const auth = { sid: 'test', baseUrl: 'https://test.substack.com' };
+    await assert.rejects(() => listDrafts(auth, { maxRetries: 3 }), /404/);
+    assert.equal(fetchMock.mock.calls.length, 1);
+  });
+
+  it('throws after all retries exhausted on 500', async () => {
+    mockFetch(500, 'Server error');
+    const auth = { sid: 'test', baseUrl: 'https://test.substack.com' };
+    await assert.rejects(() => listDrafts(auth, { maxRetries: 2 }), /500/);
+    assert.equal(fetchMock.mock.calls.length, 3); // initial + 2 retries
+  });
+
+  it('skips retries when maxRetries is 0', async () => {
+    mockFetch(500, 'Server error');
+    const auth = { sid: 'test', baseUrl: 'https://test.substack.com' };
+    await assert.rejects(() => listDrafts(auth, { maxRetries: 0 }), /500/);
+    assert.equal(fetchMock.mock.calls.length, 1);
+  });
+});
+
+// --- Structured error messages ---
+
+describe('structured error messages', () => {
+  beforeEach(() => { setupHome(); saveFetch(); });
+  afterEach(() => { teardownHome(); restoreFetch(); });
+
+  it('includes status code, method, and URL in error', async () => {
+    mockFetch(403, 'Forbidden');
+    const auth = { sid: 'test', baseUrl: 'https://test.substack.com' };
+    try {
+      await listDrafts(auth, { maxRetries: 0 });
+      assert.fail('Should have thrown');
+    } catch (err: any) {
+      assert.ok(err.message.includes('403'));
+      assert.ok(err.message.includes('GET'));
+      assert.ok(err.message.includes('test.substack.com'));
+    }
+  });
+
+  it('includes response body in error', async () => {
+    mockFetch(400, { error: 'Invalid field', detail: 'title too long' });
+    const auth = { sid: 'test', baseUrl: 'https://test.substack.com' };
+    try {
+      await listDrafts(auth, { maxRetries: 0 });
+      assert.fail('Should have thrown');
+    } catch (err: any) {
+      assert.ok(err.message.includes('Invalid field'));
+    }
   });
 });

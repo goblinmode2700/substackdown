@@ -7,7 +7,7 @@ export {
   pull, push, listDrafts, loadAuth, addPublication, listPublications,
   setDefaultPublication, publish, schedule, unschedule, getSections,
 } from './sync.js';
-export type { AuthConfig, MultiPubConfig, PublicationConfig } from './sync.js';
+export type { AuthConfig, MultiPubConfig, PublicationConfig, FetchOptions } from './sync.js';
 export {
   initManifest, loadManifest, computeHash,
   getArticleStatus, getStatusTable, addLogEntry, getLog,

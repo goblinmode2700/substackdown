@@ -140,24 +140,78 @@ export function saveAuth(config: AuthConfig): void {
 
 // --- HTTP helpers ---
 
-async function fetchWithAuth(url: string, auth: AuthConfig, options: RequestInit = {}): Promise<Response> {
+export interface FetchOptions {
+  maxRetries?: number;
+  verbose?: boolean;
+}
+
+const DEFAULT_MAX_RETRIES = 3;
+const RETRY_DELAYS = [1000, 2000, 4000]; // exponential backoff: 1s, 2s, 4s
+
+function isRetryable(status: number): boolean {
+  return status === 429 || (status >= 500 && status <= 599);
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function fetchWithAuth(
+  url: string,
+  auth: AuthConfig,
+  options: RequestInit = {},
+  fetchOpts: FetchOptions = {},
+): Promise<Response> {
   const headers = new Headers(options.headers);
   headers.set('Cookie', `substack.sid=${auth.sid}`);
   headers.set('Content-Type', 'application/json');
 
-  const resp = await fetch(url, { ...options, headers, credentials: 'include' });
-  if (!resp.ok) {
-    const body = await resp.text();
-    throw new Error(`API error ${resp.status}: ${body}`);
+  const maxRetries = fetchOpts.maxRetries ?? DEFAULT_MAX_RETRIES;
+
+  if (fetchOpts.verbose) {
+    console.error(`[verbose] ${options.method || 'GET'} ${url}`);
   }
-  return resp;
+
+  let lastError: Error | undefined;
+
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    if (attempt > 0) {
+      const delay = RETRY_DELAYS[Math.min(attempt - 1, RETRY_DELAYS.length - 1)];
+      if (fetchOpts.verbose) {
+        console.error(`[verbose] Retry ${attempt}/${maxRetries} after ${delay}ms`);
+      }
+      await sleep(delay);
+    }
+
+    const resp = await fetch(url, { ...options, headers, credentials: 'include' });
+
+    if (fetchOpts.verbose) {
+      console.error(`[verbose] ${resp.status} ${resp.statusText} <- ${url}`);
+    }
+
+    if (resp.ok) {
+      return resp;
+    }
+
+    const body = await resp.text();
+
+    if (isRetryable(resp.status) && attempt < maxRetries) {
+      lastError = new Error(`${resp.status} ${resp.statusText} ${options.method || 'GET'} ${url} — ${body}`);
+      continue;
+    }
+
+    // Non-retryable error or final attempt
+    throw new Error(`${resp.status} ${resp.statusText} ${options.method || 'GET'} ${url} — ${body}`);
+  }
+
+  throw lastError || new Error(`Request failed after ${maxRetries} retries`);
 }
 
 // --- Pull: fetch a draft and convert to .sub ---
 
-export async function pull(postId: string, auth?: AuthConfig): Promise<{ sub: string; meta: Record<string, unknown> }> {
+export async function pull(postId: string, auth?: AuthConfig, fetchOpts?: FetchOptions): Promise<{ sub: string; meta: Record<string, unknown> }> {
   const a = auth || loadAuth();
-  const resp = await fetchWithAuth(`${a.baseUrl}/api/v1/drafts/${postId}`, a);
+  const resp = await fetchWithAuth(`${a.baseUrl}/api/v1/drafts/${postId}`, a, {}, fetchOpts);
   const data = await resp.json() as Record<string, unknown>;
 
   // Use draft_body (unpublished changes) if available, fall back to body (published)
@@ -191,7 +245,7 @@ export async function pull(postId: string, auth?: AuthConfig): Promise<{ sub: st
 
 // --- Push: compile .sub and update draft ---
 
-export async function push(subContent: string, auth?: AuthConfig): Promise<{ postId: string; url: string }> {
+export async function push(subContent: string, auth?: AuthConfig, fetchOpts?: FetchOptions): Promise<{ postId: string; url: string }> {
   const a = auth || loadAuth();
   const doc = parse(subContent);
 
@@ -228,7 +282,7 @@ export async function push(subContent: string, auth?: AuthConfig): Promise<{ pos
     const resp = await fetchWithAuth(`${a.baseUrl}/api/v1/drafts/${postId}`, a, {
       method: 'PUT',
       body: JSON.stringify(payload),
-    });
+    }, fetchOpts);
     const data = await resp.json() as Record<string, unknown>;
     responsePostId = String(data.id || postId);
   } else {
@@ -236,7 +290,7 @@ export async function push(subContent: string, auth?: AuthConfig): Promise<{ pos
     const resp = await fetchWithAuth(`${a.baseUrl}/api/v1/drafts`, a, {
       method: 'POST',
       body: JSON.stringify(payload),
-    });
+    }, fetchOpts);
     const data = await resp.json() as Record<string, unknown>;
     responsePostId = String(data.id);
   }
@@ -249,21 +303,22 @@ export async function push(subContent: string, auth?: AuthConfig): Promise<{ pos
 
 // --- Publish / Schedule ---
 
-export async function prepublish(postId: string, auth?: AuthConfig): Promise<Record<string, unknown>> {
+export async function prepublish(postId: string, auth?: AuthConfig, fetchOpts?: FetchOptions): Promise<Record<string, unknown>> {
   const a = auth || loadAuth();
-  const resp = await fetchWithAuth(`${a.baseUrl}/api/v1/drafts/${postId}/prepublish`, a);
+  const resp = await fetchWithAuth(`${a.baseUrl}/api/v1/drafts/${postId}/prepublish`, a, {}, fetchOpts);
   return await resp.json() as Record<string, unknown>;
 }
 
 export async function publish(
   postId: string,
   options: { send?: boolean; shareAutomatically?: boolean } = {},
-  auth?: AuthConfig
+  auth?: AuthConfig,
+  fetchOpts?: FetchOptions,
 ): Promise<Record<string, unknown>> {
   const a = auth || loadAuth();
 
   // Run prepublish check first
-  await prepublish(postId, a);
+  await prepublish(postId, a, fetchOpts);
 
   const payload: Record<string, unknown> = {
     draft_body: undefined, // use existing draft body
@@ -274,33 +329,33 @@ export async function publish(
   const resp = await fetchWithAuth(`${a.baseUrl}/api/v1/drafts/${postId}/publish`, a, {
     method: 'POST',
     body: JSON.stringify(payload),
-  });
+  }, fetchOpts);
   return await resp.json() as Record<string, unknown>;
 }
 
-export async function schedule(postId: string, date: string, auth?: AuthConfig): Promise<Record<string, unknown>> {
+export async function schedule(postId: string, date: string, auth?: AuthConfig, fetchOpts?: FetchOptions): Promise<Record<string, unknown>> {
   const a = auth || loadAuth();
   const resp = await fetchWithAuth(`${a.baseUrl}/api/v1/drafts/${postId}/schedule`, a, {
     method: 'POST',
     body: JSON.stringify({ post_date: date }),
-  });
+  }, fetchOpts);
   return await resp.json() as Record<string, unknown>;
 }
 
-export async function unschedule(postId: string, auth?: AuthConfig): Promise<Record<string, unknown>> {
+export async function unschedule(postId: string, auth?: AuthConfig, fetchOpts?: FetchOptions): Promise<Record<string, unknown>> {
   const a = auth || loadAuth();
   const resp = await fetchWithAuth(`${a.baseUrl}/api/v1/drafts/${postId}/unschedule`, a, {
     method: 'POST',
     body: JSON.stringify({}),
-  });
+  }, fetchOpts);
   return await resp.json() as Record<string, unknown>;
 }
 
 // --- Sections ---
 
-export async function getSections(auth?: AuthConfig): Promise<Array<{ id: string; name: string }>> {
+export async function getSections(auth?: AuthConfig, fetchOpts?: FetchOptions): Promise<Array<{ id: string; name: string }>> {
   const a = auth || loadAuth();
-  const resp = await fetchWithAuth(`${a.baseUrl}/api/v1/sections`, a);
+  const resp = await fetchWithAuth(`${a.baseUrl}/api/v1/sections`, a, {}, fetchOpts);
   const data = await resp.json() as Array<Record<string, unknown>>;
   return data.map(s => ({
     id: String(s.id),
@@ -310,9 +365,9 @@ export async function getSections(auth?: AuthConfig): Promise<Array<{ id: string
 
 // --- List drafts ---
 
-export async function listDrafts(auth?: AuthConfig): Promise<Array<{ id: string; title: string; updated: string }>> {
+export async function listDrafts(auth?: AuthConfig, fetchOpts?: FetchOptions): Promise<Array<{ id: string; title: string; updated: string }>> {
   const a = auth || loadAuth();
-  const resp = await fetchWithAuth(`${a.baseUrl}/api/v1/drafts?limit=20&offset=0`, a);
+  const resp = await fetchWithAuth(`${a.baseUrl}/api/v1/drafts?limit=20&offset=0`, a, {}, fetchOpts);
   const data = await resp.json() as Array<Record<string, unknown>>;
 
   return data.map(d => ({

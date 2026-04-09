@@ -319,7 +319,7 @@ async function main() {
       }
 
       if (diffs === 0) {
-        console.error('Round-trip: PERFECT FIDELITY');
+        console.error('Round-trip: perfect fidelity (no differences)');
       } else {
         console.error(`\nRound-trip: ${diffs} difference(s) found`);
       }
@@ -365,7 +365,7 @@ async function main() {
             const drafts = await listDrafts(auth, fetchOpts);
             console.error(`Connected! Found ${drafts.length} drafts.`);
           } catch (err) {
-            console.error(`Warning: could not verify connection: ${err}`);
+            console.error(`Warning: could not verify connection — check your SID cookie`);
           }
           break;
         }
@@ -411,7 +411,7 @@ async function main() {
               const drafts = await listDrafts(auth, fetchOpts);
               console.error(`Connected! Found ${drafts.length} drafts.`);
             } catch (err) {
-              console.error(`Warning: could not verify connection: ${err}`);
+              console.error(`Warning: could not verify connection — check your SID cookie`);
             }
           } else {
             console.error('Usage: substackdown auth <add|list|use>');
@@ -772,7 +772,7 @@ async function main() {
           }
           console.error(`\n${diffs} line(s) differ.`);
         } catch (err) {
-          console.error(`Could not fetch remote for diff: ${err}`);
+          console.error(`Could not fetch remote for diff — check auth and connectivity`);
         }
       }
       break;

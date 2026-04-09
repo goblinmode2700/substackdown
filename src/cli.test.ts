@@ -123,7 +123,7 @@ describe('CLI: roundtrip', () => {
     writeFileSync(subFile, 'Hello world\n');
     const { stdout, stderr } = await runCli(['roundtrip', subFile]);
     assert.ok(stdout.includes('Hello world'));
-    assert.ok(stderr.includes('PERFECT FIDELITY'));
+    assert.ok(stderr.includes('perfect fidelity'));
   });
 
   it('reports differences when round-trip is imperfect', async () => {

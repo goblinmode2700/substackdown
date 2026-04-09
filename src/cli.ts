@@ -29,7 +29,8 @@
  *   substackdown logs                      — show operation log
  */
 
-import { readFileSync, writeFileSync } from 'fs';
+import { readFileSync, writeFileSync, readdirSync } from 'fs';
+import { join as pathJoin, resolve as pathResolve } from 'path';
 import { parse } from './parser.js';
 import { emit } from './emitter.js';
 import { decompile, render } from './decompiler.js';
@@ -73,6 +74,10 @@ Cloud sync:
   schedule <file.sub>      Schedule a draft (--at <ISO-datetime>)
   unschedule <file.sub>    Unschedule a scheduled draft
 
+Batch:
+  batch push <glob>        Push multiple .sub files
+  batch publish <glob>     Publish multiple drafts
+
 Project:
   init                     Initialize .substackdown/ project tracking
   status [file.sub]        Show article status
@@ -105,6 +110,31 @@ function output(text: string) {
     console.error(`Wrote ${outputFile}`);
   } else {
     process.stdout.write(text);
+  }
+}
+
+function expandGlob(pattern: string): string[] {
+  // Simple glob expansion for *.sub and dir/*.sub patterns
+  // Supports: *.sub, posts/*.sub, ./posts/*.sub
+  const parts = pattern.replace(/\\/g, '/').split('/');
+  const filePattern = parts.pop()!;
+  const dir = parts.length > 0 ? pathResolve(parts.join('/')) : process.cwd();
+
+  if (!filePattern.includes('*')) {
+    // Literal file path
+    return [pattern];
+  }
+
+  // Convert glob to regex: *.sub -> ^.*\.sub$
+  const regex = new RegExp('^' + filePattern.replace(/\./g, '\\.').replace(/\*/g, '.*') + '$');
+
+  try {
+    return readdirSync(dir)
+      .filter(f => regex.test(f))
+      .map(f => pathJoin(dir, f))
+      .sort();
+  } catch {
+    return [];
   }
 }
 
@@ -611,6 +641,97 @@ async function main() {
         const date = new Date(entry.timestamp).toLocaleString();
         console.log(`${date}  ${entry.operation.padEnd(12)} ${entry.file}  ${entry.postId || ''}`);
       }
+      break;
+    }
+
+    // ========== BATCH COMMANDS ==========
+
+    case 'batch': {
+      if (subcommand !== 'push' && subcommand !== 'publish') {
+        console.error('Usage: substackdown batch <push|publish> <glob-pattern>');
+        console.error('Example: substackdown batch push "posts/*.sub"');
+        process.exit(1);
+      }
+
+      const pattern = args[2];
+      if (!pattern) {
+        console.error(`Usage: substackdown batch ${subcommand} <glob-pattern>`);
+        process.exit(1);
+      }
+
+      // Simple glob: support *.sub and dir/*.sub patterns
+      const files = expandGlob(pattern);
+      if (files.length === 0) {
+        console.error(`No .sub files matched pattern: ${pattern}`);
+        process.exit(1);
+      }
+
+      console.error(`Found ${files.length} file(s) matching "${pattern}"`);
+
+      let succeeded = 0;
+      let failed = 0;
+
+      for (const file of files) {
+        try {
+          const input = readFileSync(file, 'utf-8');
+          const doc = parse(input);
+
+          if (subcommand === 'push') {
+            // Validate
+            const issues = validateFrontmatter(doc.frontmatter);
+            if (hasErrors(issues)) {
+              console.error(`  SKIP ${file}: ${formatIssues(issues)}`);
+              failed++;
+              continue;
+            }
+
+            const result = await push(input, undefined, fetchOpts);
+            console.error(`  OK ${file} -> post ${result.postId}`);
+
+            // Update manifest
+            try {
+              const manifest = loadManifest();
+              if (manifest) {
+                const pmJson = emit(doc.body);
+                const hash = computeHash(pmJson);
+                updateArticleOnPush(file, result.postId, hash, doc.frontmatter);
+                addLogEntry('push', file, result.postId);
+              }
+            } catch { /* no manifest */ }
+
+            succeeded++;
+          } else {
+            // batch publish
+            const postId = doc.frontmatter?.post_id;
+            if (!postId) {
+              console.error(`  SKIP ${file}: no post_id in frontmatter`);
+              failed++;
+              continue;
+            }
+
+            await push(input, undefined, fetchOpts);
+            await publish(postId, { send: !hasFlag('--no-send') }, undefined, fetchOpts);
+            console.error(`  OK ${file} -> published post ${postId}`);
+
+            try {
+              const manifest = loadManifest();
+              if (manifest) {
+                updateArticleOnPublish(file, postId);
+                addLogEntry('publish', file, postId);
+              }
+            } catch { /* no manifest */ }
+
+            succeeded++;
+          }
+        } catch (err: unknown) {
+          const msg = err instanceof Error ? err.message : String(err);
+          console.error(`  FAIL ${file}: ${msg}`);
+          failed++;
+        }
+      }
+
+      console.error(`\nBatch ${subcommand}: ${succeeded} succeeded, ${failed} failed`);
+      if (failed > 0) process.exit(1);
       break;
     }
 

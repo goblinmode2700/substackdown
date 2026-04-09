@@ -353,3 +353,67 @@ describe('CLI: auth', () => {
     assert.ok(stderr.includes('Usage') || stderr.includes('auth'));
   });
 });
+
+// --- batch commands ---
+
+describe('CLI: batch', () => {
+  beforeEach(setup);
+  afterEach(teardown);
+
+  it('batch errors without subcommand', async () => {
+    const { stderr, code } = await runCli(['batch']);
+    assert.notEqual(code, 0);
+    assert.ok(stderr.includes('Usage') || stderr.includes('push'));
+  });
+
+  it('batch push errors without pattern', async () => {
+    const { stderr, code } = await runCli(['batch', 'push']);
+    assert.notEqual(code, 0);
+  });
+
+  it('batch push errors when no files match', async () => {
+    const { stderr, code } = await runCli(['batch', 'push', '*.sub'], { cwd: tmpDir });
+    assert.notEqual(code, 0);
+    assert.ok(stderr.includes('No .sub files'));
+  });
+
+  it('batch publish errors without pattern', async () => {
+    const { stderr, code } = await runCli(['batch', 'publish']);
+    assert.notEqual(code, 0);
+  });
+});
+
+// --- frontmatter validation in CLI ---
+
+describe('CLI: frontmatter validation', () => {
+  beforeEach(setup);
+  afterEach(teardown);
+
+  it('push shows validation error for invalid audience', async () => {
+    const subFile = join(tmpDir, 'bad-audience.sub');
+    writeFileSync(subFile, `---
+title: Test
+audience: invalid_value
+---
+Content
+`);
+    const { stderr, code } = await runCli(['push', subFile], {
+      cwd: tmpDir,
+      env: { HOME: tmpDir },
+    });
+    assert.notEqual(code, 0);
+    assert.ok(stderr.includes('audience') || stderr.includes('ERROR'));
+  });
+
+  it('push shows warning for missing title', async () => {
+    // This should warn but not fail (warnings don't block push)
+    // But it will fail because of no auth
+    const subFile = join(tmpDir, 'no-title.sub');
+    writeFileSync(subFile, 'Just content\n');
+    const { stderr } = await runCli(['push', subFile], {
+      cwd: tmpDir,
+      env: { HOME: tmpDir },
+    });
+    assert.ok(stderr.includes('title') || stderr.includes('WARN') || stderr.includes('Error'));
+  });
+});

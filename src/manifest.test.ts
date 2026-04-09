@@ -1,6 +1,6 @@
 import { describe, it, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, readFileSync, existsSync } from 'fs';
+import { mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync } from 'fs';
 import { join } from 'path';
 import { tmpdir } from 'os';
 
@@ -74,6 +74,25 @@ describe('initManifest / loadManifest', () => {
   it('stores publication name when provided', () => {
     const m = initManifest('transpacific');
     assert.equal(m.publication, 'transpacific');
+  });
+
+  it('creates .gitignore in .substackdown/', () => {
+    initManifest();
+    const gitignorePath = join(tmpDir, '.substackdown', '.gitignore');
+    assert.ok(existsSync(gitignorePath));
+    const content = readFileSync(gitignorePath, 'utf-8');
+    assert.ok(content.includes('config.json'));
+    assert.ok(content.includes('auth.json'));
+    assert.ok(content.includes('operations.log'));
+  });
+
+  it('does not overwrite existing .gitignore', () => {
+    initManifest();
+    const gitignorePath = join(tmpDir, '.substackdown', '.gitignore');
+    writeFileSync(gitignorePath, 'custom content');
+    initManifest(); // re-init
+    const content = readFileSync(gitignorePath, 'utf-8');
+    assert.equal(content, 'custom content');
   });
 
   it('loadManifest returns null when no manifest exists', () => {

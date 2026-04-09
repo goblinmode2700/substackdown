@@ -21,6 +21,7 @@ import {
   schedule,
   unschedule,
   getSections,
+  checkOnline,
 } from './sync.js';
 
 // --- Helpers ---
@@ -530,6 +531,17 @@ describe('structured error messages', () => {
     }
   });
 
+  it('includes HTTP method in error for POST', async () => {
+    mockFetch(422, 'Unprocessable');
+    const auth = { sid: 'test', baseUrl: 'https://test.substack.com' };
+    try {
+      await push('Hello\n', auth, { maxRetries: 0 });
+      assert.fail('Should have thrown');
+    } catch (err: any) {
+      assert.ok(err.message.includes('POST'));
+    }
+  });
+
   it('includes response body in error', async () => {
     mockFetch(400, { error: 'Invalid field', detail: 'title too long' });
     const auth = { sid: 'test', baseUrl: 'https://test.substack.com' };
@@ -539,5 +551,20 @@ describe('structured error messages', () => {
     } catch (err: any) {
       assert.ok(err.message.includes('Invalid field'));
     }
+  });
+});
+
+// --- Offline detection ---
+
+describe('checkOnline', () => {
+  it('returns true for resolvable hostname', async () => {
+    // localhost should always resolve
+    const online = await checkOnline('localhost');
+    assert.equal(online, true);
+  });
+
+  it('returns false for unresolvable hostname', async () => {
+    const online = await checkOnline('this-host-does-not-exist-xyz123.invalid');
+    assert.equal(online, false);
   });
 });

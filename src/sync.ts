@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { homedir } from 'os';
 import { join } from 'path';
+import dns from 'dns/promises';
 import { parse } from './parser.js';
 import { emit } from './emitter.js';
 import { decompile, render } from './decompiler.js';
@@ -152,6 +153,15 @@ function isRetryable(status: number): boolean {
   return status === 429 || (status >= 500 && status <= 599);
 }
 
+export async function checkOnline(hostname?: string): Promise<boolean> {
+  try {
+    await dns.lookup(hostname || 'substack.com');
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function sleep(ms: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
@@ -170,6 +180,21 @@ async function fetchWithAuth(
 
   if (fetchOpts.verbose) {
     console.error(`[verbose] ${options.method || 'GET'} ${url}`);
+  }
+
+  // Offline detection: check connectivity before first request
+  try {
+    const hostname = new URL(url).hostname;
+    const online = await checkOnline(hostname);
+    if (!online) {
+      throw new Error(
+        `You appear to be offline — cannot reach ${hostname}. ` +
+        `Check your internet connection and try again.`
+      );
+    }
+  } catch (err: unknown) {
+    if (err instanceof Error && err.message.includes('offline')) throw err;
+    // URL parsing or other error — continue with the request
   }
 
   let lastError: Error | undefined;

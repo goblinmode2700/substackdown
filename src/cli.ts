@@ -81,6 +81,7 @@ Project:
 
 Options:
   -o <file>                Write output to file instead of stdout
+  --verbose                Log HTTP request/response details to stderr
   --help                   Show this help`);
   process.exit(1);
 }
@@ -94,6 +95,9 @@ const getFlagValue = (flag: string) => {
   const idx = args.indexOf(flag);
   return idx !== -1 && idx + 1 < args.length ? args[idx + 1] : null;
 };
+
+const verbose = hasFlag('--verbose');
+const fetchOpts = { verbose };
 
 function output(text: string) {
   if (outputFile) {
@@ -202,7 +206,7 @@ async function main() {
           // Test the connection
           try {
             const auth = loadAuth(name);
-            const drafts = await listDrafts(auth);
+            const drafts = await listDrafts(auth, fetchOpts);
             console.error(`Connected! Found ${drafts.length} drafts.`);
           } catch (err) {
             console.error(`Warning: could not verify connection: ${err}`);
@@ -248,7 +252,7 @@ async function main() {
 
             try {
               const auth = loadAuth(name);
-              const drafts = await listDrafts(auth);
+              const drafts = await listDrafts(auth, fetchOpts);
               console.error(`Connected! Found ${drafts.length} drafts.`);
             } catch (err) {
               console.error(`Warning: could not verify connection: ${err}`);
@@ -275,7 +279,7 @@ async function main() {
       }
 
       console.error(`Pulling draft ${subcommand}...`);
-      const result = await pull(subcommand);
+      const result = await pull(subcommand, undefined, fetchOpts);
       output(result.sub);
       const title = result.meta.draft_title || result.meta.title || '(untitled)';
       console.error(`Pulled: ${title}`);
@@ -312,7 +316,7 @@ async function main() {
       }
 
       console.error(`Pushing ${subcommand} to Substack...`);
-      const result = await push(input);
+      const result = await push(input, undefined, fetchOpts);
       console.error(`Pushed! Post ID: ${result.postId}`);
       console.error(`Editor: ${result.url}`);
 
@@ -336,7 +340,7 @@ async function main() {
     }
 
     case 'list': {
-      const drafts = await listDrafts();
+      const drafts = await listDrafts(undefined, fetchOpts);
       if (drafts.length === 0) {
         console.error('No drafts found.');
         break;
@@ -373,11 +377,11 @@ async function main() {
 
       // Push latest content first
       console.error(`Pushing latest content...`);
-      await push(input);
+      await push(input, undefined, fetchOpts);
 
       // Publish
       console.error(`Publishing post ${postId}${sendEmail ? ' (with email)' : ' (no email)'}...`);
-      const result = await publish(postId, { send: sendEmail });
+      const result = await publish(postId, { send: sendEmail }, undefined, fetchOpts);
       console.error(`Published!`);
 
       // Update manifest
@@ -435,10 +439,10 @@ async function main() {
 
       // Push latest content first
       console.error(`Pushing latest content...`);
-      await push(input);
+      await push(input, undefined, fetchOpts);
 
       console.error(`Scheduling post ${postId} for ${dateStr}...`);
-      await schedule(postId, dateStr);
+      await schedule(postId, dateStr, undefined, fetchOpts);
       console.error(`Scheduled!`);
 
       // Update manifest
@@ -469,7 +473,7 @@ async function main() {
       }
 
       console.error(`Unscheduling post ${postId}...`);
-      await unschedule(postId);
+      await unschedule(postId, undefined, fetchOpts);
       console.error(`Unscheduled.`);
 
       // Update manifest
@@ -568,7 +572,7 @@ async function main() {
 
         // Pull remote and diff
         try {
-          const remote = await pull(article.postId);
+          const remote = await pull(article.postId, undefined, fetchOpts);
           const localLines = localInput.trim().split('\n');
           const remoteLines = remote.sub.trim().split('\n');
           const maxLen = Math.max(localLines.length, remoteLines.length);

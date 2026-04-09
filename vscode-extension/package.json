@@ -1,8 +1,8 @@
 {
   "name": "substackdown",
   "displayName": "SubstackDown",
-  "description": "Syntax highlighting and live preview for .sub files (SubstackDown DSL)",
-  "version": "0.2.0",
+  "description": "Bidirectional WYSIWYG preview and syntax highlighting for .sub files (SubstackDown DSL)",
+  "version": "0.3.0",
   "publisher": "substackdown",
   "engines": {
     "vscode": "^1.85.0"
@@ -12,6 +12,21 @@
     "onLanguage:substackdown"
   ],
   "categories": ["Programming Languages"],
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@tiptap/core": "^2.11.0",
+    "@tiptap/starter-kit": "^2.11.0",
+    "@tiptap/pm": "^2.11.0",
+    "@tiptap/extension-subscript": "^2.11.0",
+    "@tiptap/extension-superscript": "^2.11.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0"
+  },
   "contributes": {
     "languages": [
       {
